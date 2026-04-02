@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Contratos</title>
+    <style>
+        /* Estilos básicos para que se vea limpio y ordenado */
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; padding: 20px; }
+        .contenedor { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0px 0px 10px rgba(0,0,0,0.1); }
+        h1, h2 { color: #333; text-align: center; }
+        
+        /* Estilos para el formulario */
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input, select { width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { margin-top: 20px; padding: 10px 15px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; width: 100%; font-size: 16px; }
+        button:hover { background-color: #0056b3; }
+
+        /* Estilos para la lista de clientes y los colores de estado */
+        .tarjeta-cliente { border: 1px solid #ddd; padding: 15px; margin-top: 20px; border-radius: 8px; }
+        .estado { padding: 5px 10px; border-radius: 15px; color: white; font-weight: bold; text-align: center; display: inline-block; margin-top: 10px;}
+        
+        .estado-rojo { background-color: #dc3545; } /* No se ha hecho */
+        .estado-naranja { background-color: #fd7e14; } /* En proceso */
+        .estado-verde { background-color: #28a745; } /* Listo */
+    </style>
+</head>
+<body>
+
+<div class="contenedor">
+    <h1>Nuevo Cliente a Registrar</h1>
+    
+    <form id="formularioCliente">
+        <label for="comercial">Nombre del Comercial:</label>
+        <input type="text" id="comercial" placeholder="Tu nombre..." required>
+
+        <label for="nombre">Nombre Completo del Cliente:</label>
+        <input type="text" id="nombre" placeholder="Ej. Juan Pérez..." required>
+
+        <label for="dni">DNI:</label>
+        <input type="text" id="dni" required>
+
+        <label for="telefonoPrincipal">Teléfono Principal:</label>
+        <input type="tel" id="telefonoPrincipal" required>
+
+        <label for="telefonoAdicional">Teléfono(s) Adicional(es):</label>
+        <input type="tel" id="telefonoAdicional">
+
+        <label for="email">Correo Electrónico:</label>
+        <input type="email" id="email" required>
+
+        <label for="direccion">Dirección Completa:</label>
+        <input type="text" id="direccion" required>
+
+        <label for="banco">Cuenta Bancaria (IBAN):</label>
+        <input type="text" id="banco" required>
+
+        <label for="fotoDniFrontal">Foto del DNI (Por delante):</label>
+        <input type="file" id="fotoDniFrontal" accept="image/*" required>
+
+        <label for="fotoDniTrasera">Foto del DNI (Por detrás):</label>
+        <input type="file" id="fotoDniTrasera" accept="image/*" required>
+
+        <label for="compania">Compañía:</label>
+        <input type="text" id="compania" required>
+
+        <label for="contrato">Lo que quiere contratar:</label>
+        <input type="text" id="contrato" placeholder="Ej. Fibra + Móvil..." required>
+
+        <button type="submit">Guardar y Enviar a Compañero</button>
+    </form>
+
+    <hr style="margin: 40px 0;">
+
+    <h2>Panel del Compañero (Ejemplo de cómo se verá)</h2>
+    <div id="listaClientes">
+        <div class="tarjeta-cliente">
+            <p><strong>Comercial:</strong> Tu Nombre</p>
+            <p><strong>Cliente:</strong> Juan Pérez - <strong>DNI:</strong> 12345678A</p>
+            <p><strong>Contrata:</strong> Fibra + Móvil con Compañía X</p>
+            <label for="estadoContrato">Estado del contrato:</label>
+            <select id="estadoContrato" class="estado estado-rojo">
+                <option value="rojo">No se ha hecho (Rojo)</option>
+                <option value="naranja">En proceso (Naranja)</option>
+                <option value="verde">Listo (Verde)</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
